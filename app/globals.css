@@ -79,11 +79,9 @@ pre { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); bo
 .term pre { background: none; border: 0; color: inherit; padding: 0; margin-bottom: .75rem; min-height: 6.5em; white-space: pre-wrap; }
 .term button { font: .85rem ui-monospace, monospace; padding: .4rem .8rem; border-radius: 99px; border: 1px solid #4b4680; background: #1f1d33; color: inherit; cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.bug { position: fixed; left: .5rem; bottom: .5rem; z-index: 9; font-size: 1.6rem; line-height: 1; padding: .35rem; background: none; border: 0; cursor: pointer; }
 .bit { position: fixed; width: 8px; height: 12px; z-index: 11; pointer-events: none; }
 .motion { font: inherit; font-size: .85rem; background: none; color: inherit; border: 1px solid var(--line); border-radius: 99px; padding: .1rem .75rem; cursor: pointer; }
 .motion[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-.foot { padding-bottom: 4rem; }
 
 /* Motion only for people who have not asked for less, and it can be paused. */
 @media (prefers-reduced-motion: no-preference) {
@@ -103,7 +101,6 @@ pre { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); bo
   .flow li:nth-child(3) { animation-delay: 1s; }
   .flow li:nth-child(4) { animation-delay: 1.5s; }
   .flow li:nth-child(5) { animation-delay: 2s; }
-  .bug { transition: left 1.2s, bottom 1.2s; }
 }
 html[data-still="1"] *, html[data-still="1"] *::before { animation: none !important; transition: none !important; }
 @keyframes up { from { opacity: 0; translate: 0 18px; } }
@@ -116,7 +113,6 @@ html[data-still="1"] *, html[data-still="1"] *::before { animation: none !import
   .portrait { order: -1; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
   .floats { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1 1 10rem; }
   .float { position: static; }
-  .bug { font-size: 1.15rem; left: 0; padding: .2rem; }
   .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
   .photo { width: 112px; height: 112px; border-radius: 50%; }
   nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: .75rem; }
@@ -126,7 +122,7 @@ html[data-still="1"] *, html[data-still="1"] *::before { animation: none !import
   .job, .matches li { grid-template-columns: 1fr; gap: .25rem; }
 }
 @media print {
-  .floats, .term, .bug, .motion { display: none; }
+  .floats, .term, .motion { display: none; }
   .grad, .proof strong { background: none; color: inherit; }
   .reveal { opacity: 1; transform: none; }
   .top, #fit, #contact, .agents, .social, .hero .row { display: none; }

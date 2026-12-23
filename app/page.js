@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { profile, highlights, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
-import { Effects, Chips, Terminal, Bug, MotionToggle } from './components/Fun'
+import { Effects, Chips, Terminal, MotionToggle } from './components/Fun'
 
 const nav = [['Experience', '#work'], ['Projects', '#projects'], ['Fit check', '#fit'], ['Contact', '#contact']]
 const featured = projects.filter((p) => p.featured)
@@ -147,7 +147,6 @@ export default function Home() {
         <a href="https://github.com/Shreyareddyalluri/ShreyaPortfolio" target="_blank" rel="noreferrer">Source code</a>
         <MotionToggle />
       </footer>
-      <Bug />
       <Effects />
     </>
   )

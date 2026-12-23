@@ -106,31 +106,6 @@ export function Terminal({ commands }) {
   )
 }
 
-export function Bug() {
-  const [fixed, setFixed] = useState(0)
-  const [squashed, setSquashed] = useState(false)
-  const [pos, setPos] = useState(null)
-  const timer = useRef(null)
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  function squash(e) {
-    if (squashed) return
-    confetti(e.currentTarget)
-    setSquashed(true)
-    setFixed((n) => n + 1)
-    timer.current = setTimeout(() => {
-      setSquashed(false)
-      setPos({ left: `${5 + Math.random() * 80}vw`, bottom: `${10 + Math.random() * 60}vh` })
-    }, 800)
-  }
-
-  return (
-    <button type="button" className="bug" style={pos || undefined} onClick={squash} aria-label={`Squash the bug. ${fixed} fixed so far.`} title={fixed ? `${fixed} bugs fixed` : 'A bug!'}>
-      {squashed ? '✅' : '🐞'}
-    </button>
-  )
-}
-
 export function MotionToggle() {
   const [off, setOff] = useState(false)
   function toggle() {
