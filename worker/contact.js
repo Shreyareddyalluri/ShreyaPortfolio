@@ -1,3 +1,5 @@
+import { profile } from '../data/profile.js'
+
 // Best-effort limit per Worker instance. Add a shared store if spam gets through.
 const hits = new Map()
 const WINDOW = 10 * 60 * 1000
@@ -13,8 +15,8 @@ export async function handleContact(request, env) {
   if (body?.hp_check) return out('Message sent.', 200) // honeypot: silently drop bots
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out('Please fill in all fields with a valid email.', 400)
 
-  const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat_id } = env
-  if (!token || !chat_id) return out('The form is not set up yet. Please email me instead.', 503)
+  const { RESEND_API_KEY: key, CONTACT_TO_EMAIL: to = profile.email } = env
+  if (!key) return out('The form is not set up yet. Please email me instead.', 503)
 
   const ip = request.headers.get('cf-connecting-ip') || 'unknown'
   const now = Date.now()
@@ -23,11 +25,18 @@ export async function handleContact(request, env) {
   if (hits.size > 5000) hits.clear()
   hits.set(ip, [...recent, now])
 
-  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+  const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
     signal: AbortSignal.timeout(8000),
-    body: JSON.stringify({ chat_id, text: `Portfolio message from ${name} <${email}>\n\n${message}` }),
+    body: JSON.stringify({
+      // Without a verified domain, Resend delivers only to the account owner's address.
+      from: 'Portfolio <onboarding@resend.dev>',
+      to: [to],
+      reply_to: email,
+      subject: `Portfolio message from ${name.replace(/\s+/g, ' ')}`,
+      text: `${name} <${email}>\n\n${message}`,
+    }),
   }).catch(() => null)
   return res?.ok ? out('Message sent.', 200) : out('Could not send. Please email me instead.', 502)
 }

@@ -16,7 +16,7 @@ test('mcp lists tools and survives null params', async () => {
 
 test('contact validates, sends, rate limits and drops bots', async (t) => {
   const sent = t.mock.method(globalThis, 'fetch', async () => new Response('{}'))
-  const env = { TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: 'c' }
+  const env = { RESEND_API_KEY: 'k', CONTACT_TO_EMAIL: 'me@x.co' }
   const ok = JSON.stringify({ name: 'a', email: 'a@b.co', message: 'hi' })
   const post = (body, e = env) => call('/api/contact', body, e, { 'cf-connecting-ip': '1.2.3.4' })
   assert.equal((await post('{}')).status, 400)
@@ -26,6 +26,11 @@ test('contact validates, sends, rate limits and drops bots', async (t) => {
   for (let i = 0; i < 3; i++) assert.equal((await post(ok)).status, 200)
   assert.equal((await post(ok)).status, 429)
   assert.equal(sent.mock.callCount(), 3)
+  const [url, init] = sent.mock.calls[0].arguments
+  assert.equal(url, 'https://api.resend.com/emails')
+  assert.equal(init.headers.authorization, 'Bearer k')
+  const mail = JSON.parse(init.body)
+  assert.deepEqual([mail.to, mail.reply_to], [['me@x.co'], 'a@b.co'])
 })
 
 test('unknown api path is 404', async () => {
