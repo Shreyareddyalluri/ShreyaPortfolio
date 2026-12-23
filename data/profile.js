@@ -71,10 +71,10 @@ export const projects = [
     name: 'Robinson Country Intelligence Index',
     kind: 'University platform',
     summary: 'Country-risk intelligence across 199 countries, served from a serverless AWS stack.',
-    stack: ['Angular', 'TypeScript', 'Node.js', 'AWS Lambda', 'S3', 'Cognito', 'CloudFront'],
+    stack: ['React', 'Angular', 'TypeScript', 'Node.js', 'AWS Lambda', 'S3', 'Cognito', 'CloudFront'],
     links: [{ label: 'Live site', href: 'https://rcii.gsu.edu' }],
     featured: true,
-    flow: ['Angular web app', 'Cognito sign-in', 'Lambda APIs', 'S3 data'],
+    flow: ['React + Angular web app', 'Cognito sign-in', 'Lambda APIs', 'S3 data'],
   },
   {
     name: 'AI Job Application Tracker',
