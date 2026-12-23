@@ -1,52 +1,23 @@
-import { Inter } from "next/font/google";
-import Script from "next/script";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import Footer from "./components/footer";
-import ScrollToTop from "./components/helper/scroll-to-top";
-import Navbar from "./components/navbar";
-import "./css/card.scss";
-import "./css/globals.scss";
-const inter = Inter({ subsets: ["latin"] });
+import './globals.css'
+import { profile, siteUrl } from '../data/profile.js'
+
+const title = `${profile.name} — ${profile.title}`
 
 export const metadata = {
-  title: "Portfolio of Shreya - Software Developer",
-  description:
-    "This is the portfolio of Shreya. I am a full stack developer and a self taught developer. I love to learn new things and I am always open to collaborating with others. I am a quick learner and I am always looking for new challenges.",
-  icons: {
-    icon: "/favicon.svg",
-  },
-};
-
-const gtmId = process.env.NEXT_PUBLIC_GTM;
+  metadataBase: new URL(siteUrl),
+  title,
+  description: profile.summary,
+  openGraph: { title, description: profile.summary, type: 'profile', url: '/', images: ['/profile.jpg'] },
+  alternates: { canonical: '/' },
+}
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <ToastContainer />
-        <main className="min-h-screen relative mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-white">
-          <Navbar />
-          {children}
-          <ScrollToTop />
-        </main>
-        <Footer />
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        {children}
       </body>
-      {gtmId && (
-        <Script
-          id="gtm"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${gtmId}');
-            `,
-          }}
-        />
-      )}
     </html>
-  );
+  )
 }

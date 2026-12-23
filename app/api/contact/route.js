@@ -1,67 +1,33 @@
-import axios from 'axios';
-import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server'
 
-// Helper function to send a message via Telegram
-async function sendTelegramMessage(token, chat_id, message) {
-  const url = `https://api.telegram.org/bot${token}/sendMessage`;
-  try {
-    const res = await axios.post(url, {
-      text: message,
-      chat_id,
-    });
-    return res.data.ok;
-  } catch (error) {
-    console.error('Error sending Telegram message:', error.response?.data || error.message);
-    return false;
-  }
-};
+// Best-effort limit per server instance. Add a shared store if spam gets through.
+const hits = new Map()
+const WINDOW = 10 * 60 * 1000
+const out = (message, status) => NextResponse.json({ success: status === 200, message }, { status })
 
 export async function POST(request) {
-  try {
-    const payload = await request.json();
-    const { name, email, message: userMessage } = payload;
-    const token = process.env.TELEGRAM_BOT_TOKEN;
-    const chat_id = process.env.TELEGRAM_CHAT_ID;
+  const body = await request.json().catch(() => null)
+  const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
+  const name = clean(body?.name, 100)
+  const email = clean(body?.email, 100)
+  const message = clean(body?.message, 1000)
+  if (body?.website) return out('Message sent.', 200) // honeypot: silently drop bots
+  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out('Please fill in all fields with a valid email.', 400)
 
-    if (!token || !chat_id) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: 'Telegram is not configured. Please set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.',
-        },
-        { status: 400 },
-      );
-    }
+  const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat_id } = process.env
+  if (!token || !chat_id) return out('The form is not set up yet. Please email me instead.', 503)
 
-    const message = `New message from ${name}\n\nEmail: ${email}\n\nMessage:\n\n${userMessage}\n\n`;
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0] || 'unknown'
+  const now = Date.now()
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW)
+  if (recent.length >= 3) return out('Too many messages. Please try again later.', 429)
+  if (hits.size > 5000) hits.clear()
+  hits.set(ip, [...recent, now])
 
-    const telegramSuccess = await sendTelegramMessage(token, chat_id, message);
-
-    if (telegramSuccess) {
-      return NextResponse.json(
-        {
-          success: true,
-          message: 'Message sent to Telegram successfully!',
-        },
-        { status: 200 },
-      );
-    }
-
-    return NextResponse.json(
-      {
-        success: false,
-        message: 'Failed to send Telegram message.',
-      },
-      { status: 500 },
-    );
-  } catch (error) {
-    console.error('API Error:', error.message);
-    return NextResponse.json(
-      {
-        success: false,
-        message: 'Server error occurred.',
-      },
-      { status: 500 },
-    );
-  }
-};
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ chat_id, text: `Portfolio message from ${name} <${email}>\n\n${message}` }),
+  }).catch(() => null)
+  return res?.ok ? out('Message sent.', 200) : out('Could not send. Please email me instead.', 502)
+}
