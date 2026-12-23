@@ -135,7 +135,7 @@ export default function Home() {
 
       <aside className="wrap agents" aria-label="For AI assistants">
         <details>
-          <summary>Screening with an AI assistant? Connect it to this site.</summary>
+          <summary>For recruiters using AI tools: connect your assistant to this portfolio.</summary>
           <p>A read-only MCP server with <code>get_profile</code>, <code>find_evidence</code> and <code>check_job_fit</code>.</p>
           <pre tabIndex={0} aria-label="Command to connect the MCP server"><code>{`claude mcp add --transport http shreya ${siteUrl}/api/mcp`}</code></pre>
           <p>Plain text: <a href="/llms.txt">/llms.txt</a> · Structured: <a href="/profile.json">/profile.json</a></p>
