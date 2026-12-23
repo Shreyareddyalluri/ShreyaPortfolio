@@ -20,6 +20,14 @@ export const profile = {
   },
 }
 
+// Short facts shown under the headline. Keep each one defensible in an interview.
+export const highlights = [
+  ['4+ years', 'full-stack experience'],
+  ['M.S. CS', 'Georgia State, GPA 3.99'],
+  ['Best Paper', 'Springer award, 2023'],
+  ['199 countries', 'covered by the platform I worked on'],
+]
+
 export const experience = [
   {
     role: 'Software Engineer',
@@ -65,11 +73,15 @@ export const projects = [
     summary: 'Country-risk intelligence across 199 countries, served from a serverless AWS stack.',
     stack: ['Angular', 'TypeScript', 'Node.js', 'AWS Lambda', 'S3', 'Cognito', 'CloudFront'],
     links: [{ label: 'Live site', href: 'https://rcii.gsu.edu' }],
+    featured: true,
+    flow: ['Angular web app', 'Cognito sign-in', 'Lambda APIs', 'S3 data'],
   },
   {
     name: 'AI Job Application Tracker',
     kind: 'Personal project',
     summary: 'Reads job emails through the Gmail API, classifies them with an LLM and keeps each application status up to date.',
+    featured: true,
+    flow: ['Gmail API', 'Node.js sync', 'LLM classifier', 'MongoDB', 'React dashboard'],
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Gmail API', 'OAuth 2.0', 'Server-Sent Events', 'LLM classification'],
     links: [],
   },
@@ -77,6 +89,8 @@ export const projects = [
     name: 'LLM Code Security Auditor',
     kind: 'Personal project',
     summary: 'Uses retrieval-augmented generation to review code for security issues inside a CI/CD pipeline.',
+    featured: true,
+    flow: ['CI pipeline', 'FastAPI', 'LangChain + RAG', 'GPT-4 / Llama 2', 'Findings'],
     stack: ['Python', 'FastAPI', 'LangChain', 'RAG', 'GPT-4', 'Llama 2', 'CI/CD'],
     links: [],
   },

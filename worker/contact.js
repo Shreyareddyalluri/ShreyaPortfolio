@@ -1,11 +1,10 @@
-import { NextResponse } from 'next/server'
-
-// Best-effort limit per server instance. Add a shared store if spam gets through.
+// Best-effort limit per Worker instance. Add a shared store if spam gets through.
 const hits = new Map()
 const WINDOW = 10 * 60 * 1000
-const out = (message, status) => NextResponse.json({ success: status === 200, message }, { status })
+const out = (message, status) => Response.json({ success: status === 200, message }, { status })
 
-export async function POST(request) {
+export async function handleContact(request, env) {
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } })
   const body = await request.json().catch(() => null)
   const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
   const name = clean(body?.name, 100)
@@ -14,10 +13,10 @@ export async function POST(request) {
   if (body?.hp_check) return out('Message sent.', 200) // honeypot: silently drop bots
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out('Please fill in all fields with a valid email.', 400)
 
-  const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat_id } = process.env
+  const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat_id } = env
   if (!token || !chat_id) return out('The form is not set up yet. Please email me instead.', 503)
 
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0] || 'unknown'
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown'
   const now = Date.now()
   const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW)
   if (recent.length >= 3) return out('Too many messages. Please try again later.', 429)

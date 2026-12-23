@@ -1,23 +1,7 @@
-const headers = [
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'X-Frame-Options', value: 'DENY' },
-]
-
+// Static export: every page is a plain file. The two dynamic endpoints live in worker/.
 const config = {
-  output: 'standalone',
-  poweredByHeader: false,
-  async redirects() {
-    // Old URLs from the previous version of the site.
-    return [
-      { source: '/blog', destination: '/', permanent: false },
-      { source: '/home', destination: '/', permanent: false },
-      { source: '/favicon.ico', destination: '/icon.svg', permanent: false },
-    ]
-  },
-  async headers() {
-    return [{ source: '/(.*)', headers }]
-  },
+  output: 'export',
+  images: { unoptimized: true },
 }
 
 export default config

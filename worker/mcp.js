@@ -1,6 +1,5 @@
-import { NextResponse } from 'next/server'
-import { profile, experience, projects, education, skills } from '../../../data/profile.js'
-import { checkFit, findEvidence } from '../../../lib/fit.js'
+import { profile, experience, projects, education, skills } from '../data/profile.js'
+import { checkFit, findEvidence } from '../lib/fit.js'
 
 // Small stateless Model Context Protocol server (streamable HTTP, JSON replies).
 // Read-only on purpose: agents can learn about Shreya but cannot act for anyone.
@@ -22,10 +21,11 @@ function callTool(name, args) {
   return null
 }
 
-const reply = (id, result) => NextResponse.json({ jsonrpc: '2.0', id, result })
-const fail = (id, code, message, status = 200) => NextResponse.json({ jsonrpc: '2.0', id, error: { code, message } }, { status })
+const reply = (id, result) => Response.json({ jsonrpc: '2.0', id, result })
+const fail = (id, code, message, status = 200) => Response.json({ jsonrpc: '2.0', id, error: { code, message } }, { status })
 
-export async function POST(request) {
+export async function handleMcp(request) {
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } })
   const raw = await request.text()
   if (raw.length > 30000) return fail(null, -32600, 'Request too large', 413)
   let msg

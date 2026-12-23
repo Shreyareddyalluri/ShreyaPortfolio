@@ -1,9 +1,26 @@
 import Image from 'next/image'
-import { profile, experience, projects, education, skills, siteUrl } from '../data/profile.js'
+import { profile, highlights, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
 
-const nav = [['Fit check', '#fit'], ['Work', '#work'], ['Projects', '#projects'], ['Agents', '#agents'], ['Contact', '#contact']]
+const nav = [['Experience', '#work'], ['Projects', '#projects'], ['Fit check', '#fit'], ['Contact', '#contact']]
+const featured = projects.filter((p) => p.featured)
+const others = projects.filter((p) => !p.featured)
+
+function Project({ p }) {
+  return (
+    <article className="card project">
+      <p className="eyebrow">{p.kind}</p>
+      <h3>{p.name}</h3>
+      <p>{p.summary}</p>
+      {p.flow && (
+        <ol className="flow" aria-label={`How ${p.name} fits together`}>{p.flow.map((s) => <li key={s}>{s}</li>)}</ol>
+      )}
+      <ul className="chips" aria-label="Technologies">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+      {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
+    </article>
+  )
+}
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -31,25 +48,27 @@ export default function Home() {
       <main id="main" className="wrap">
         <section className="hero">
           <div>
-            <p className="eyebrow">{profile.location} · {profile.relocation}</p>
-            <h1>{profile.title}</h1>
+            <p className="status">{profile.relocation}</p>
+            <h1>{profile.name}</h1>
+            <p className="role">{profile.title}</p>
             <p className="lead">{profile.summary}</p>
             <div className="row">
-              <a className="btn primary" href="#fit">Check my fit for your role</a>
-              <a className="btn" href={profile.links.resume} target="_blank" rel="noreferrer">Résumé</a>
-              <a className="btn" href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
-              <a className="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-              <a className="btn" href={profile.links.leetcode} target="_blank" rel="noreferrer">LeetCode</a>
+              <a className="btn primary" href={profile.links.resume} target="_blank" rel="noreferrer">View résumé</a>
+              <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
+              <a className="btn" href="#fit">Check my fit</a>
             </div>
+            <ul className="social">
+              {[['GitHub', profile.links.github], ['LinkedIn', profile.links.linkedin], ['LeetCode', profile.links.leetcode]].map(([label, href]) => (
+                <li key={label}><a href={href} target="_blank" rel="noreferrer">{label} ↗</a></li>
+              ))}
+            </ul>
           </div>
           <Image className="photo" src="/profile.jpg" alt={`Portrait of ${profile.name}`} width={300} height={400} priority />
         </section>
 
-        <section id="fit" className="section">
-          <h2>Do I fit your role?</h2>
-          <p className="sub">Every match points to where the skill was used. Gaps are shown too.</p>
-          <FitCheck />
-        </section>
+        <ul className="proof">
+          {highlights.map(([big, small]) => <li key={big}><strong>{big}</strong><span>{small}</span></li>)}
+        </ul>
 
         <section id="work" className="section">
           <h2>Experience</h2>
@@ -65,18 +84,16 @@ export default function Home() {
         </section>
 
         <section id="projects" className="section">
-          <h2>Projects</h2>
-          <div className="grid">
-            {projects.map((p) => (
-              <article className="card" key={p.name}>
-                <p className="eyebrow">{p.kind}</p>
-                <h3>{p.name}</h3>
-                <p>{p.summary}</p>
-                <p className="chips">{p.stack.map((s) => <span key={s}>{s}</span>)}</p>
-                {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
-              </article>
-            ))}
-          </div>
+          <h2>Featured projects</h2>
+          <div className="grid">{featured.map((p) => <Project key={p.name} p={p} />)}</div>
+          <h3 className="more">More work</h3>
+          <div className="grid">{others.map((p) => <Project key={p.name} p={p} />)}</div>
+        </section>
+
+        <section id="fit" className="section">
+          <h2>Do I fit your role?</h2>
+          <p className="sub">Paste a job description. Every match points to where I used the skill, and gaps are shown too.</p>
+          <FitCheck />
         </section>
 
         <section className="section">
@@ -91,22 +108,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="agents" className="section">
-          <h2>Using an AI assistant to screen? Point it here.</h2>
-          <p className="sub">This site has a read-only MCP server, so an assistant can look up experience and check a job description without scraping the page.</p>
-          <div className="card">
-            <pre tabIndex={0} aria-label="Command to connect the MCP server"><code>{`claude mcp add --transport http shreya ${siteUrl}/api/mcp`}</code></pre>
-            <p>Tools: <code>get_profile</code>, <code>find_evidence</code>, <code>check_job_fit</code>.</p>
-            <p>Plain text: <a href="/llms.txt">/llms.txt</a> · Structured: <a href="/profile.json">/profile.json</a></p>
-          </div>
-        </section>
-
         <section id="contact" className="section">
           <h2>Contact</h2>
           <p className="sub">Email <a href={`mailto:${profile.email}`}>{profile.email}</a> or send a message here.</p>
           <ContactForm />
         </section>
       </main>
+
+      <aside className="wrap agents" aria-label="For AI assistants">
+        <details>
+          <summary>Screening with an AI assistant? Connect it to this site.</summary>
+          <p>A read-only MCP server with <code>get_profile</code>, <code>find_evidence</code> and <code>check_job_fit</code>.</p>
+          <pre tabIndex={0} aria-label="Command to connect the MCP server"><code>{`claude mcp add --transport http shreya ${siteUrl}/api/mcp`}</code></pre>
+          <p>Plain text: <a href="/llms.txt">/llms.txt</a> · Structured: <a href="/profile.json">/profile.json</a></p>
+        </details>
+      </aside>
 
       <footer className="wrap foot">
         <span>© {new Date().getFullYear()} {profile.name}</span>

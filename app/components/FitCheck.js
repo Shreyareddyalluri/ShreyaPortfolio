@@ -45,7 +45,7 @@ export default function FitCheck() {
             <p><strong>{result.evidence.length} of {result.recognised}</strong> recognised technologies have an example in work or projects.</p>
             <Matches title="Shown in work or projects" items={result.evidence} />
             <Matches title="Listed skill only" items={result.listedOnly} />
-            {result.gaps.length > 0 && <div><h3>Not shown on this site</h3><p className="chips">{result.gaps.map((g) => <span key={g}>{g}</span>)}</p></div>}
+            {result.gaps.length > 0 && <div><h3>Not shown on this site</h3><ul className="chips">{result.gaps.map((g) => <li key={g}>{g}</li>)}</ul></div>}
             <small>{result.note}</small>
           </div>
         ))}
