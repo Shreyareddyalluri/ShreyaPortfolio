@@ -19,3 +19,13 @@ test('separates listed-only skills and unknown names', () => {
   assert.equal(findEvidence('nonsense'), null)
   assert.equal(checkFit('').recognised, 0)
 })
+
+test('ignores everyday words that look like technologies', () => {
+  assert.equal(checkFit('Spring 2027 start. Move swiftly and spark ideas at example.net').recognised, 0)
+})
+
+test('credits skills proven by a more specific mention', () => {
+  const r = checkFit('JavaScript, SQL, LLMs, machine learning and REST/GraphQL')
+  assert.deepEqual(r.gaps, [])
+  assert.equal(r.evidence.length, r.recognised)
+})

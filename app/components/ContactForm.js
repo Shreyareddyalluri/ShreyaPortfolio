@@ -35,7 +35,7 @@ export default function ContactForm() {
       <input id="email" name="email" type="email" autoComplete="email" required maxLength={100} />
       <label htmlFor="message">Message</label>
       <textarea id="message" name="message" rows={4} required maxLength={1000} />
-      <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input className="hp" name="hp_check" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="row">
         <button className="btn primary" disabled={busy}>{busy ? 'Sending…' : 'Send message'}</button>
         <span role="status">{status}</span>

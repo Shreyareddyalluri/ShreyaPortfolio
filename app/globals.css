@@ -53,5 +53,8 @@ pre { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); bo
 @media (max-width: 700px) {
   .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
   .photo { order: -1; width: 112px; height: 112px; border-radius: 50%; }
+  nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: .75rem; }
+  nav a { font-size: .86rem; }
+  nav a { white-space: nowrap; }
   .job, .matches li { grid-template-columns: 1fr; gap: .25rem; }
 }

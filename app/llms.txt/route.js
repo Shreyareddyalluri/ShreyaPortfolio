@@ -17,7 +17,7 @@ export function GET() {
     ...Object.entries(skills).map(([k, v]) => `- ${k}: ${v.join(', ')}`),
     '## For agents',
     `- Structured profile: ${siteUrl}/profile.json\n- MCP server (read-only): ${siteUrl}/api/mcp`,
-    `## Contact\n- ${profile.email}\n- ${profile.links.linkedin}`,
+    `## Contact\n- ${profile.email}\n- LinkedIn: ${profile.links.linkedin}\n- GitHub: ${profile.links.github}\n- Résumé: ${profile.links.resume}`,
   ].join('\n\n')
   return new Response(md, { headers: { 'content-type': 'text/plain; charset=utf-8' } })
 }

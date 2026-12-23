@@ -11,7 +11,7 @@ export async function POST(request) {
   const name = clean(body?.name, 100)
   const email = clean(body?.email, 100)
   const message = clean(body?.message, 1000)
-  if (body?.website) return out('Message sent.', 200) // honeypot: silently drop bots
+  if (body?.hp_check) return out('Message sent.', 200) // honeypot: silently drop bots
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out('Please fill in all fields with a valid email.', 400)
 
   const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat_id } = process.env
@@ -27,6 +27,7 @@ export async function POST(request) {
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
+    signal: AbortSignal.timeout(8000),
     body: JSON.stringify({ chat_id, text: `Portfolio message from ${name} <${email}>\n\n${message}` }),
   }).catch(() => null)
   return res?.ok ? out('Message sent.', 200) : out('Could not send. Please email me instead.', 502)

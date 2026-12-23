@@ -39,13 +39,14 @@ export default function Home() {
               <a className="btn" href={profile.links.resume} target="_blank" rel="noreferrer">Résumé</a>
               <a className="btn" href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
               <a className="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+              <a className="btn" href={profile.links.leetcode} target="_blank" rel="noreferrer">LeetCode</a>
             </div>
           </div>
           <Image className="photo" src="/profile.jpg" alt={`Portrait of ${profile.name}`} width={300} height={400} priority />
         </section>
 
         <section id="fit" className="section">
-          <h2>Does she fit your role?</h2>
+          <h2>Do I fit your role?</h2>
           <p className="sub">Every match points to where the skill was used. Gaps are shown too.</p>
           <FitCheck />
         </section>
@@ -94,7 +95,7 @@ export default function Home() {
           <h2>Using an AI assistant to screen? Point it here.</h2>
           <p className="sub">This site has a read-only MCP server, so an assistant can look up experience and check a job description without scraping the page.</p>
           <div className="card">
-            <pre><code>{`claude mcp add --transport http shreya ${siteUrl}/api/mcp`}</code></pre>
+            <pre tabIndex={0} aria-label="Command to connect the MCP server"><code>{`claude mcp add --transport http shreya ${siteUrl}/api/mcp`}</code></pre>
             <p>Tools: <code>get_profile</code>, <code>find_evidence</code>, <code>check_job_fit</code>.</p>
             <p>Plain text: <a href="/llms.txt">/llms.txt</a> · Structured: <a href="/profile.json">/profile.json</a></p>
           </div>

@@ -70,7 +70,7 @@ export const projects = [
     name: 'AI Job Application Tracker',
     kind: 'Personal project',
     summary: 'Reads job emails through the Gmail API, classifies them with an LLM and keeps each application status up to date.',
-    stack: ['React', 'Node.js', 'MongoDB', 'Gmail API', 'OAuth 2.0', 'LLM classification'],
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Gmail API', 'OAuth 2.0', 'Server-Sent Events', 'LLM classification'],
     links: [],
   },
   {
@@ -94,11 +94,18 @@ export const projects = [
     stack: ['Python', 'OpenCV', 'TensorFlow', 'SQLite'],
     links: [],
   },
+  {
+    name: 'Responsive E-Commerce Website',
+    kind: 'Project',
+    summary: 'Online store with a React front end, a Node.js and Express API and a layout that adapts to any screen size.',
+    stack: ['React', 'Node.js', 'Express.js', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+    links: [],
+  },
 ]
 
 export const education = [
-  { degree: 'M.S. Computer Science', school: 'Georgia State University', detail: 'Aug 2024 – May 2026 · GPA 3.99/4.00' },
-  { degree: 'B.Tech Computer Science', school: 'Gokaraju Rangaraju Institute of Engineering and Technology', detail: 'CGPA 9.1/10' },
+  { degree: 'M.S. Computer Science', level: 'M.S.', area: 'Computer Science', start: '2024-08', end: '2026-05', score: '3.99/4.00', school: 'Georgia State University', detail: 'Aug 2024 – May 2026 · GPA 3.99/4.00' },
+  { degree: 'B.Tech Computer Science', level: 'B.Tech', area: 'Computer Science', score: '9.1/10', school: 'Gokaraju Rangaraju Institute of Engineering and Technology', detail: 'CGPA 9.1/10' },
 ]
 
 export const skills = {
