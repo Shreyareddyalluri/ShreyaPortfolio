@@ -2,10 +2,20 @@ import Image from 'next/image'
 import { profile, highlights, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
+import { Effects, Chips, Terminal, Bug, MotionToggle } from './components/Fun'
 
 const nav = [['Experience', '#work'], ['Projects', '#projects'], ['Fit check', '#fit'], ['Contact', '#contact']]
 const featured = projects.filter((p) => p.featured)
 const others = projects.filter((p) => !p.featured)
+// Split so the last name and the "with AI" phrase can carry the gradient.
+const [, firstNames, lastName] = profile.name.match(/^(.*) (\S+)$/)
+const [roleStart, roleEnd] = profile.title.split(/(?=building )/)
+const chips = ['⚛️ React', 'λ Lambda', '🐍 Python', '🏆 Best Paper']
+const commands = [
+  ['whoami', `${profile.title}. ${education[0].level} ${education[0].area}, ${education[0].school}.`],
+  ['ls projects', featured.map((p) => p.name).join('\n')],
+  ['sudo hire shreya', `Permission granted ✔\nNext step: email ${profile.email}`],
+]
 
 function Project({ p }) {
   return (
@@ -49,8 +59,8 @@ export default function Home() {
         <section className="hero">
           <div>
             <p className="status">{profile.relocation}</p>
-            <h1>{profile.name}</h1>
-            <p className="role">{profile.title}</p>
+            <h1>{firstNames} <span className="grad">{lastName}</span></h1>
+            <p className="role">{roleStart}{roleEnd && <span className="grad">{roleEnd}</span>}</p>
             <p className="lead">{profile.summary}</p>
             <div className="row">
               <a className="btn primary" href={profile.links.resume} target="_blank" rel="noreferrer">View résumé</a>
@@ -63,7 +73,10 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <Image className="photo" src="/profile.jpg" alt={`Portrait of ${profile.name}`} width={300} height={400} priority />
+          <div className="portrait">
+            <Image className="photo" src="/profile.jpg" alt={`Portrait of ${profile.name}`} width={300} height={400} priority />
+            <Chips items={chips} />
+          </div>
         </section>
 
         <ul className="proof">
@@ -84,10 +97,15 @@ export default function Home() {
         </section>
 
         <section id="projects" className="section">
-          <h2>Featured projects</h2>
+          <h2>Featured <span className="grad">projects</span></h2>
           <div className="grid">{featured.map((p) => <Project key={p.name} p={p} />)}</div>
           <h3 className="more">More work</h3>
           <div className="grid">{others.map((p) => <Project key={p.name} p={p} />)}</div>
+        </section>
+
+        <section className="section">
+          <h2>Ask my <span className="grad">terminal</span></h2>
+          <Terminal commands={commands} />
         </section>
 
         <section id="fit" className="section">
@@ -127,7 +145,10 @@ export default function Home() {
       <footer className="wrap foot">
         <span>© {new Date().getFullYear()} {profile.name}</span>
         <a href="https://github.com/Shreyareddyalluri/ShreyaPortfolio" target="_blank" rel="noreferrer">Source code</a>
+        <MotionToggle />
       </footer>
+      <Bug />
+      <Effects />
     </>
   )
 }
