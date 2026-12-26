@@ -20,7 +20,14 @@ export const profile = {
   },
 }
 
-// Animated cards under the headline: what goes in, what comes out. Keep each one defensible.
+// The three facts under the headline.
+export const highlights = [
+  { icon: '💼', big: '4+ years', small: 'full-stack experience' },
+  { icon: '🎓', big: 'M.S. CS', small: 'Georgia State, GPA 3.99' },
+  { icon: '🏆', big: 'Best Paper', small: 'Springer award, 2023' },
+]
+
+// Animated cards below them: what goes in, what comes out. Keep each one defensible.
 export const tricks = [
   { from: '✋', to: '💬', title: 'Read sign language', how: 'YOLOv5 computer vision', badge: '🏆 Springer Best Paper, 2023' },
   { from: '📧', to: '✅', title: 'Track job applications', how: 'An LLM sorts Gmail into statuses' },

@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { profile, tricks, experience, projects, education, skills, siteUrl } from '../data/profile.js'
+import { profile, highlights, tricks, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
 import { Effects, Chips, Terminal, MotionToggle, Marquee } from './components/Fun'
@@ -80,6 +80,12 @@ export default function Home() {
             <Chips items={chips} />
           </div>
         </section>
+
+        <ul className="stars">
+          {highlights.map((h) => (
+            <li key={h.big}><i aria-hidden="true">{h.icon}</i><strong className="grad">{h.big}</strong><span>{h.small}</span></li>
+          ))}
+        </ul>
 
         <section className="tricks">
           <h2>Things I&apos;ve taught <span className="grad">computers</span> to do</h2>
