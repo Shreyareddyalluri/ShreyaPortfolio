@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { profile, highlights, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
-import { Effects, Chips, Terminal, MotionToggle } from './components/Fun'
+import { Effects, Chips, Terminal, MotionToggle, Marquee } from './components/Fun'
 
 const nav = [['Experience', '#work'], ['Projects', '#projects'], ['Fit check', '#fit'], ['Contact', '#contact']]
 const featured = projects.filter((p) => p.featured)
@@ -48,6 +48,8 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <div className="progress" aria-hidden="true" />
+      <div className="blobs" aria-hidden="true"><i /><i /><i /></div>
       <header className="top">
         <div className="wrap">
           <a className="brand" href="#main">{profile.name}</a>
@@ -82,6 +84,8 @@ export default function Home() {
         <ul className="proof">
           {highlights.map(([big, small]) => <li key={big}><strong>{big}</strong><span>{small}</span></li>)}
         </ul>
+
+        <Marquee items={Object.values(skills).flat()} />
 
         <section id="work" className="section">
           <h2>Experience</h2>

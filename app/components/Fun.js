@@ -51,7 +51,41 @@ export function Effects() {
       })
     })
 
-    return () => { seen.disconnect(); hero?.removeEventListener('pointermove', glow) }
+    // Project cards tilt towards the cursor, with a spotlight under it.
+    const cards = [...document.querySelectorAll('.card.project')]
+    const tilt = (e) => {
+      if (still() || e.pointerType !== 'mouse') return
+      const card = e.currentTarget
+      const r = card.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width
+      const y = (e.clientY - r.top) / r.height
+      card.style.setProperty('--mx', `${x * 100}%`)
+      card.style.setProperty('--my', `${y * 100}%`)
+      card.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 6}deg)`
+    }
+    const flat = (e) => { e.currentTarget.style.transform = '' }
+    cards.forEach((c) => { c.addEventListener('pointermove', tilt); c.addEventListener('pointerleave', flat) })
+
+    // Reading progress bar, and the nav link for the section on screen.
+    const root = document.documentElement
+    const progress = () => root.style.setProperty('--read', scrollY / Math.max(1, root.scrollHeight - innerHeight))
+    addEventListener('scroll', progress, { passive: true })
+    progress()
+    const current = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const link = document.querySelector(`nav a[href="#${e.target.id}"]`)
+      if (!link) return
+      if (e.isIntersecting) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    }), { rootMargin: '-40% 0px -55% 0px' })
+    document.querySelectorAll('.section[id]').forEach((s) => current.observe(s))
+
+    return () => {
+      seen.disconnect()
+      current.disconnect()
+      removeEventListener('scroll', progress)
+      hero?.removeEventListener('pointermove', glow)
+      cards.forEach((c) => { c.removeEventListener('pointermove', tilt); c.removeEventListener('pointerleave', flat) })
+    }
   }, [])
   return null
 }
@@ -114,4 +148,13 @@ export function MotionToggle() {
     setOff(!off)
   }
   return <button type="button" className="motion" aria-pressed={off} onClick={toggle}>Pause motion</button>
+}
+
+// An endless strip of skills. Decorative: the full list is in the skills section.
+export function Marquee({ items }) {
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div>{[0, 1].map((copy) => <ul key={copy}>{items.map((s) => <li key={s}>{s}</li>)}</ul>)}</div>
+    </div>
+  )
 }
