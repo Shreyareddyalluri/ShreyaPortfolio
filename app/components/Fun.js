@@ -19,7 +19,7 @@ function confetti(el) {
   }
 }
 
-// Scroll reveal, cursor glow and number count-up, added only after the page has loaded.
+// Scroll reveal, cursor glow and card tilt, added only after the page has loaded.
 export function Effects() {
   useEffect(() => {
     if (still()) return
@@ -37,19 +37,6 @@ export function Effects() {
       hero.style.setProperty('--y', `${e.clientY - r.top}px`)
     }
     hero?.addEventListener('pointermove', glow)
-
-    document.querySelectorAll('.proof strong').forEach((el) => {
-      const full = el.textContent
-      const [, n, rest] = full.match(/^(\d+)(.*)$/) || []
-      if (!n) return
-      let start
-      requestAnimationFrame(function step(t) {
-        start ??= t
-        const k = Math.min((t - start) / 900, 1)
-        el.textContent = k < 1 ? Math.round(n * k) + rest : full
-        if (k < 1) requestAnimationFrame(step)
-      })
-    })
 
     // Project cards tilt towards the cursor, with a spotlight under it.
     const cards = [...document.querySelectorAll('.card.project')]

@@ -20,12 +20,12 @@ export const profile = {
   },
 }
 
-// Short facts shown under the headline. Keep each one defensible in an interview.
-export const highlights = [
-  ['4+ years', 'full-stack experience'],
-  ['M.S. CS', 'Georgia State, GPA 3.99'],
-  ['Best Paper', 'Springer award, 2023'],
-  ['199 countries', 'covered by the platform I worked on'],
+// Animated cards under the headline: what goes in, what comes out. Keep each one defensible.
+export const tricks = [
+  { from: '✋', to: '💬', title: 'Read sign language', how: 'YOLOv5 computer vision', badge: '🏆 Springer Best Paper, 2023' },
+  { from: '📧', to: '✅', title: 'Track job applications', how: 'An LLM sorts Gmail into statuses' },
+  { from: '💻', to: '🛡️', title: 'Review code for security', how: 'RAG inside a CI/CD pipeline' },
+  { from: '🩻', to: '🔍', title: 'Spot kidney stones', how: 'Edge detection and a neural network' },
 ]
 
 export const experience = [
@@ -47,7 +47,7 @@ export const experience = [
     end: '2026-05',
     period: 'Jan 2025 – May 2026',
     points: [
-      'Worked on the Robinson Country Intelligence Index, a country-risk platform covering 199 countries.',
+      'Worked on the Robinson Country Intelligence Index, a country-risk intelligence platform.',
       'Built reusable React and TypeScript components and REST APIs with authentication and role-based access control.',
       'Deployed serverless services on AWS Lambda, S3 and Cognito.',
     ],
@@ -70,7 +70,7 @@ export const projects = [
   {
     name: 'Robinson Country Intelligence Index',
     kind: 'University platform',
-    summary: 'Country-risk intelligence across 199 countries, served from a serverless AWS stack.',
+    summary: 'Country-risk intelligence platform served from a serverless AWS stack.',
     stack: ['React', 'Angular', 'TypeScript', 'Node.js', 'AWS Lambda', 'S3', 'Cognito', 'CloudFront'],
     links: [{ label: 'Live site', href: 'https://rcii.gsu.edu' }],
     featured: true,

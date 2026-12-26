@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { profile, highlights, experience, projects, education, skills, siteUrl } from '../data/profile.js'
+import { profile, tricks, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
 import { Effects, Chips, Terminal, MotionToggle, Marquee } from './components/Fun'
@@ -81,9 +81,19 @@ export default function Home() {
           </div>
         </section>
 
-        <ul className="proof">
-          {highlights.map(([big, small]) => <li key={big}><strong>{big}</strong><span>{small}</span></li>)}
-        </ul>
+        <section className="tricks">
+          <h2>Things I&apos;ve taught <span className="grad">computers</span> to do</h2>
+          <ul>
+            {tricks.map((t) => (
+              <li key={t.title}>
+                <p className="machine" aria-hidden="true"><span>{t.from}</span><i /><span>{t.to}</span></p>
+                <h3>{t.title}</h3>
+                <p>{t.how}</p>
+                {t.badge && <p className="badge">{t.badge}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <Marquee items={Object.values(skills).flat()} />
 
