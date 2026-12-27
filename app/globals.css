@@ -214,6 +214,34 @@ nav a[aria-current] { color: var(--accent); font-weight: 600; }
 @keyframes stroke { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
 @keyframes pop-in { 50% { scale: 1.2; } }
 @keyframes beckon { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent2) 0%, transparent), 0 8px 26px -6px var(--accent2); } }
+/* Quick facts, filters and the experience timeline. */
+[hidden] { display: none !important; }
+.facts { display: grid; gap: .35rem; margin-bottom: 1.5rem; padding: .9rem 1.1rem; border-left: 3px solid var(--accent2); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--card) 80%, transparent); font-size: .95rem; }
+.facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .5rem; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { color: var(--text); }
+.cv { padding: .3rem .85rem; font-size: .88rem; }
+.top nav { margin-left: auto; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.filters button { font: inherit; font-size: .88rem; font-weight: 600; padding: .35rem .9rem; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: transparent; background: linear-gradient(90deg, #6d28d9, #be185d); color: #fff; }
+.more:has(+ .grid:not(:has(> :not([hidden])))) { display: none; }
+.job { position: relative; }
+.job::before, .job::after { content: ""; position: absolute; left: 10.5rem; }
+.job::before { top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--accent), var(--accent2)); }
+.job::after { top: 1.5rem; margin-left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 4px var(--bg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .facts div { animation: slidein .5s both; }
+  .facts div:nth-child(2) { animation-delay: .25s; }
+  .facts div:nth-child(3) { animation-delay: .4s; }
+  .filters button { transition: translate .2s; }
+  .filters button:hover { translate: 0 -2px; }
+  .shown .job::before { transform-origin: top; animation: grow 1s .2s both; }
+  .job::after { animation: ping 2s ease-out infinite; }
+}
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent2) 60%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
 @keyframes up { from { opacity: 0; translate: 0 18px; } }
 @keyframes shimmer { to { background-position: 200% 0; } }
 @keyframes bob { to { translate: 0 -12px; } }
@@ -234,9 +262,11 @@ nav a[aria-current] { color: var(--accent); font-weight: 600; }
   nav a { font-size: .86rem; }
   nav a { white-space: nowrap; }
   .job, .matches li { grid-template-columns: 1fr; gap: .25rem; }
+  .job::before, .job::after { display: none; }
+  .top nav { order: 3; }
 }
 @media print {
-  .floats, .term, .motion, .marquee, .blobs, .progress { display: none; }
+  .floats, .term, .motion, .filters, .cv, .marquee, .blobs, .progress { display: none; }
   .grad { background: none; color: inherit; }
   .reveal { opacity: 1; transform: none; }
   .top, #fit, #contact, .agents, .social, .hero .row { display: none; }

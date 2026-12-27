@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { profile, highlights, tricks, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
+import { CopyEmail, ProjectFilter } from './components/Recruiter'
 import { Effects, Chips, Terminal, MotionToggle, Marquee } from './components/Fun'
 
 const nav = [['Experience', '#work'], ['Projects', '#projects'], ['Fit check', '#fit'], ['Contact', '#contact']]
@@ -10,7 +11,13 @@ const others = projects.filter((p) => !p.featured)
 // Split so the last name and the "with AI" phrase can carry the gradient.
 const [, firstNames, lastName] = profile.name.match(/^(.*) (\S+)$/)
 const [roleStart, roleEnd] = profile.title.split(/(?=building )/)
-const chips = ['⚛️ React', 'λ Lambda', '🐍 Python', '🏆 Best Paper']
+const chips = ['⚛️ React', 'λ Lambda', '🐍 Python', '🔷 TypeScript']
+const filters = [['All'], ['React', ['React']], ['Node.js', ['Node.js']], ['Python', ['Python']], ['AI and ML', ['RAG', 'LLM classification', 'YOLOv5', 'TensorFlow']]]
+const facts = [
+  ['Now', `${experience[0].role}, ${experience[0].company}`],
+  ['Core stack', 'React · TypeScript · Node.js · AWS'],
+  ['Based in', profile.location],
+]
 const commands = [
   ['whoami', `${profile.title}. ${education[0].level} ${education[0].area}, ${education[0].school}.`],
   ['ls projects', featured.map((p) => p.name).join('\n')],
@@ -19,7 +26,7 @@ const commands = [
 
 function Project({ p }) {
   return (
-    <article className="card project">
+    <article className="card project" data-tags={p.stack.join('|')}>
       <p className="eyebrow">{p.kind}</p>
       <h3>{p.name}</h3>
       <p>{p.summary}</p>
@@ -54,6 +61,7 @@ export default function Home() {
         <div className="wrap">
           <a className="brand" href="#main">{profile.name}</a>
           <nav aria-label="Sections">{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
+          <a className="btn primary cv" href={profile.links.resume} target="_blank" rel="noreferrer">Résumé</a>
         </div>
       </header>
 
@@ -64,9 +72,10 @@ export default function Home() {
             <h1>{firstNames} <span className="grad">{lastName}</span></h1>
             <p className="role">{roleStart}{roleEnd && <span className="grad">{roleEnd}</span>}</p>
             <p className="lead">{profile.summary}</p>
+            <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="row">
               <a className="btn primary" href={profile.links.resume} target="_blank" rel="noreferrer">View résumé</a>
-              <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
+              <CopyEmail email={profile.email} />
               <a className="btn" href="#fit">Check my fit</a>
             </div>
             <ul className="social">
@@ -87,20 +96,6 @@ export default function Home() {
           ))}
         </ul>
 
-        <section className="tricks">
-          <h2>Things I&apos;ve taught <span className="grad">computers</span> to do</h2>
-          <ul>
-            {tricks.map((t) => (
-              <li key={t.title}>
-                <p className="machine" aria-hidden="true"><span>{t.from}</span><i /><span>{t.to}</span></p>
-                <h3>{t.title}</h3>
-                <p>{t.how}</p>
-                {t.badge && <p className="badge">{t.badge}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <Marquee items={Object.values(skills).flat()} />
 
         <section id="work" className="section">
@@ -116,8 +111,23 @@ export default function Home() {
           ))}
         </section>
 
+        <section className="tricks">
+          <h2>Things I&apos;ve taught <span className="grad">computers</span> to do</h2>
+          <ul>
+            {tricks.map((t) => (
+              <li key={t.title}>
+                <p className="machine" aria-hidden="true"><span>{t.from}</span><i /><span>{t.to}</span></p>
+                <h3>{t.title}</h3>
+                <p>{t.how}</p>
+                {t.badge && <p className="badge">{t.badge}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="projects" className="section">
           <h2>Featured <span className="grad">projects</span></h2>
+          <ProjectFilter filters={filters} />
           <div className="grid">{featured.map((p) => <Project key={p.name} p={p} />)}</div>
           <h3 className="more">More work</h3>
           <div className="grid">{others.map((p) => <Project key={p.name} p={p} />)}</div>

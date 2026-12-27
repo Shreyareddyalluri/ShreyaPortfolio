@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Playful extras. All decoration: the page reads the same without any of it.
-const still = () => document.documentElement.dataset.still === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches
+export const isStill = () => document.documentElement.dataset.still === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function confetti(el) {
-  if (still()) return
+  if (isStill()) return
   const r = el.getBoundingClientRect()
   for (let i = 0; i < 50; i++) {
     const bit = document.createElement('i')
@@ -22,7 +22,7 @@ export function confetti(el) {
 // Scroll reveal, cursor glow and card tilt, added only after the page has loaded.
 export function Effects() {
   useEffect(() => {
-    if (still()) return
+    if (isStill()) return
     const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('shown'); seen.unobserve(e.target) }
     }))
@@ -41,7 +41,7 @@ export function Effects() {
     // Project cards tilt towards the cursor, with a spotlight under it.
     const cards = [...document.querySelectorAll('.card.project')]
     const tilt = (e) => {
-      if (still() || e.pointerType !== 'mouse') return
+      if (isStill() || e.pointerType !== 'mouse') return
       const card = e.currentTarget
       const r = card.getBoundingClientRect()
       const x = (e.clientX - r.left) / r.width
@@ -107,7 +107,7 @@ export function Terminal({ commands }) {
   function run(cmd, out, button) {
     const full = `$ ${cmd}\n${out}`
     clearInterval(timer.current)
-    if (still()) return setText(full)
+    if (isStill()) return setText(full)
     let i = 0
     timer.current = setInterval(() => {
       setText(full.slice(0, ++i))
