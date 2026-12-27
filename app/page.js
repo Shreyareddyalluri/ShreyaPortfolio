@@ -59,7 +59,7 @@ export default function Home() {
         <div className="wrap">
           <a className="brand" href="#main">{profile.name}</a>
           <nav aria-label="Sections">{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
-          <a className="btn primary cv" href={profile.links.resume} target="_blank" rel="noreferrer">Résumé</a>
+          <a className="btn primary cv" href={profile.links.resume} target="_blank" rel="noreferrer">Resume</a>
         </div>
       </header>
 
@@ -72,7 +72,7 @@ export default function Home() {
             <p className="lead">{profile.summary}</p>
             <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="row">
-              <a className="btn primary" href={profile.links.resume} target="_blank" rel="noreferrer">View résumé</a>
+              <a className="btn primary" href={profile.links.resume} target="_blank" rel="noreferrer">View resume</a>
               <a className="btn" href={`mailto:${profile.email}?subject=Hello%20from%20your%20portfolio`}>Email me</a>
               <a className="btn" href="#fit">Check my fit</a>
             </div>
