@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Playful extras. All decoration: the page reads the same without any of it.
-export const isStill = () => document.documentElement.dataset.still === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches
+const isStill = () => document.documentElement.dataset.still === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function confetti(el) {
   if (isStill()) return

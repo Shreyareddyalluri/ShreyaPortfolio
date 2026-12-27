@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { profile, highlights, tricks, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
-import { CopyEmail, ProjectFilter } from './components/Recruiter'
+import { CopyEmail } from './components/Recruiter'
 import { Effects, Chips, Terminal, MotionToggle, Marquee } from './components/Fun'
 
 const nav = [['Experience', '#work'], ['Projects', '#projects'], ['Fit check', '#fit'], ['Contact', '#contact']]
@@ -12,7 +12,6 @@ const others = projects.filter((p) => !p.featured)
 const [, firstNames, lastName] = profile.name.match(/^(.*) (\S+)$/)
 const [roleStart, roleEnd] = profile.title.split(/(?=building )/)
 const chips = ['⚛️ React', 'λ Lambda', '🐍 Python', '🔷 TypeScript']
-const filters = [['All'], ['React', ['React']], ['Node.js', ['Node.js']], ['Python', ['Python']], ['AI and ML', ['RAG', 'LLM classification', 'YOLOv5', 'TensorFlow']]]
 const facts = [
   ['Now', `${experience[0].role}, ${experience[0].company}`],
   ['Core stack', 'React · TypeScript · Node.js · AWS'],
@@ -26,7 +25,7 @@ const commands = [
 
 function Project({ p }) {
   return (
-    <article className="card project" data-tags={p.stack.join('|')}>
+    <article className="card project">
       <p className="eyebrow">{p.kind}</p>
       <h3>{p.name}</h3>
       <p>{p.summary}</p>
@@ -127,7 +126,6 @@ export default function Home() {
 
         <section id="projects" className="section">
           <h2>Featured <span className="grad">projects</span></h2>
-          <ProjectFilter filters={filters} />
           <div className="grid">{featured.map((p) => <Project key={p.name} p={p} />)}</div>
           <h3 className="more">More work</h3>
           <div className="grid">{others.map((p) => <Project key={p.name} p={p} />)}</div>
