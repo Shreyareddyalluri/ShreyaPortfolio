@@ -6,7 +6,7 @@ export const siteUrl =
 
 export const profile = {
   name: 'Shreya Reddy Alluri',
-  title: 'Full-stack software engineer building with AI',
+  title: 'Full-stack engineer shipping AI-powered products',
   location: 'Atlanta, GA',
   relocation: 'Open to relocating anywhere in the US or Canada',
   summary:

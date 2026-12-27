@@ -10,7 +10,7 @@ const featured = projects.filter((p) => p.featured)
 const others = projects.filter((p) => !p.featured)
 // Split so the last name and the "with AI" phrase can carry the gradient.
 const [, firstNames, lastName] = profile.name.match(/^(.*) (\S+)$/)
-const [roleStart, roleEnd] = profile.title.split(/(?=building )/)
+const [roleStart, roleEnd] = profile.title.split(/(?=AI-powered)/)
 const chips = ['⚛️ React', 'λ Lambda', '🐍 Python', '🔷 TypeScript']
 const facts = [
   ['Now', `${experience[0].role}, ${experience[0].company}`],
