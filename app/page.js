@@ -2,7 +2,6 @@ import Image from 'next/image'
 import { profile, highlights, tricks, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
-import { CopyEmail } from './components/Recruiter'
 import { Effects, Chips, Terminal, MotionToggle, Marquee } from './components/Fun'
 
 const nav = [['Experience', '#work'], ['Projects', '#projects'], ['Fit check', '#fit'], ['Contact', '#contact']]
@@ -74,7 +73,7 @@ export default function Home() {
             <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="row">
               <a className="btn primary" href={profile.links.resume} target="_blank" rel="noreferrer">View résumé</a>
-              <CopyEmail email={profile.email} />
+              <a className="btn" href={`mailto:${profile.email}?subject=Hello%20from%20your%20portfolio`}>Email me</a>
               <a className="btn" href="#fit">Check my fit</a>
             </div>
             <ul className="social">
