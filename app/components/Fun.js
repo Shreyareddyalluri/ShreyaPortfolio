@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 // Playful extras. All decoration: the page reads the same without any of it.
 const still = () => document.documentElement.dataset.still === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function confetti(el) {
+export function confetti(el) {
   if (still()) return
   const r = el.getBoundingClientRect()
   for (let i = 0; i < 50; i++) {

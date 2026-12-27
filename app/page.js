@@ -147,7 +147,7 @@ export default function Home() {
         </section>
 
         <section id="contact" className="section">
-          <h2>Contact</h2>
+          <h2>Say <span className="grad">hello</span> <span className="wave" aria-hidden="true">👋</span></h2>
           <p className="sub">Email <a href={`mailto:${profile.email}`}>{profile.email}</a> or send a message here.</p>
           <ContactForm />
         </section>

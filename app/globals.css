@@ -67,9 +67,9 @@ pre { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); bo
 .portrait { position: relative; }
 .float { position: absolute; padding: .2rem .75rem; border-radius: 99px; background: var(--card); border: 1px solid var(--accent2); font-size: .82rem; font-weight: 600; white-space: nowrap; cursor: grab; touch-action: none; user-select: none; }
 .float:nth-child(1) { top: 1rem; left: -3rem; }
-.float:nth-child(2) { top: 6.5rem; right: -2rem; }
+.float:nth-child(2) { top: 6.5rem; right: -.75rem; }
 .float:nth-child(3) { bottom: 5rem; left: -3.5rem; }
-.float:nth-child(4) { bottom: -.75rem; right: -1rem; }
+.float:nth-child(4) { bottom: -.75rem; right: -.75rem; }
 .term { background: #0b0b12; color: #dcdcfa; border-radius: 14px; padding: 1rem; margin-top: 1rem; }
 .term pre { background: none; border: 0; color: inherit; padding: 0; margin-bottom: .75rem; min-height: 6.5em; white-space: pre-wrap; }
 .term button { font: .85rem ui-monospace, monospace; padding: .4rem .8rem; border-radius: 99px; border: 1px solid #4b4680; background: #1f1d33; color: inherit; cursor: pointer; }
@@ -175,6 +175,45 @@ nav a[aria-current] { color: var(--accent); font-weight: 600; }
   .stars li:nth-child(3), .stars li:nth-child(3) i { animation-delay: .3s; }
 }
 @keyframes glow { to { box-shadow: 0 14px 44px -8px color-mix(in srgb, var(--accent2) 75%, transparent); } }
+/* Contact form. */
+.contact { position: relative; border: 2px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, conic-gradient(from var(--spin), var(--line) 50%, var(--accent), var(--accent2), var(--line)) border-box; }
+.contact input:not(.hp), .contact textarea { transition: border-color .25s, box-shadow .25s, translate .25s; }
+.contact input:focus, .contact textarea:focus { border-color: var(--accent2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent2) 22%, transparent), 0 8px 28px -10px var(--accent2); }
+.contact label { transition: color .25s; }
+.contact label:has(+ :focus) { color: var(--accent2); }
+.plane { position: absolute; right: 1.25rem; top: .5rem; margin: 0; font-size: 2rem; pointer-events: none; }
+.is-sent .fields { visibility: hidden; }
+.success { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; padding: 1rem; overflow: hidden; }
+.success h3 { font-size: 1.8rem; }
+.success p { color: var(--muted); }
+.tick { width: 96px; height: 96px; fill: none; stroke: var(--accent2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fly { position: absolute; left: 0; bottom: 1rem; font-size: 3rem; opacity: 0; }
+.wave { display: inline-block; transform-origin: 70% 80%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shown .contact { animation: spin 5s linear infinite, up .6s both; }
+  .shown .contact input:not(.hp), .shown .contact textarea, .shown .contact label { animation: slidein .6s both; }
+  .shown .contact label[for="email"], .shown .contact #email { animation-delay: .15s; }
+  .shown .contact label[for="message"], .shown .contact #message { animation-delay: .3s; }
+  .contact input:focus, .contact textarea:focus { translate: 0 -3px; }
+  .wave { animation: wave 2s ease-in-out infinite; }
+  .plane { animation: hover-plane 3s ease-in-out infinite alternate; }
+  .fly { animation: fly 1.3s ease-in forwards; }
+  .tick circle, .tick path { stroke-dasharray: 1; animation: stroke .7s .7s ease-out both; }
+  .tick path { animation-delay: 1.3s; }
+  .tick { animation: pop-in .5s 1.9s ease-out; }
+  .success h3 { animation: up .6s 1.4s both; }
+  .success p { animation: up .6s 1.6s both; }
+  .success .btn { animation: up .6s 1.9s both; }
+  .contact button:not(:disabled) { animation: beckon 2.5s ease-in-out infinite; }
+}
+@keyframes slidein { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes wave { 0%, 50%, 100% { rotate: 0deg; } 10%, 30% { rotate: 18deg; } 20%, 40% { rotate: -10deg; } }
+@keyframes hover-plane { to { translate: -2.5rem .5rem; rotate: -12deg; } }
+@keyframes fly { 0% { opacity: 1; left: 0; bottom: 1rem; } 60% { opacity: 1; scale: 1.6; rotate: -15deg; } 100% { opacity: 0; left: 100%; bottom: 100%; scale: .5; rotate: 25deg; } }
+@keyframes stroke { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pop-in { 50% { scale: 1.2; } }
+@keyframes beckon { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent2) 0%, transparent), 0 8px 26px -6px var(--accent2); } }
 @keyframes up { from { opacity: 0; translate: 0 18px; } }
 @keyframes shimmer { to { background-position: 200% 0; } }
 @keyframes bob { to { translate: 0 -12px; } }
