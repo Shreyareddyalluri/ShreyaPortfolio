@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { profile, highlights, tricks, experience, projects, education, skills, siteUrl } from '../data/profile.js'
 import FitCheck from './components/FitCheck'
 import ContactForm from './components/ContactForm'
+import Pitch from './components/Pitch'
 import { Effects, Chips, Terminal, MotionToggle, Marquee } from './components/Fun'
 
 const nav = [['Experience', '#work'], ['Projects', '#projects'], ['Fit check', '#fit'], ['Contact', '#contact']]
@@ -68,7 +69,7 @@ export default function Home() {
             <p className="status">{profile.relocation}</p>
             <h1>{firstNames} <span className="grad">{lastName}</span></h1>
             <p className="role">{roleStart}{roleEnd && <span className="grad">{roleEnd}</span>}</p>
-            <p className="lead">{profile.summary}</p>
+            <Pitch text={profile.pitch} />
             <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="row">
               <a className="btn primary" href={profile.links.resume} target="_blank" rel="noreferrer">View resume</a>

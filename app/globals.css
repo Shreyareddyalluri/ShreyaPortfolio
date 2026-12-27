@@ -235,6 +235,26 @@ nav a[aria-current] { color: var(--accent); font-weight: 600; }
 }
 @keyframes grow { from { transform: scaleY(0); } }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent2) 60%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+/* The interactive intro line. */
+.pitch { max-width: 40rem; margin-bottom: 1.5rem; }
+.pitch > p { font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.75; font-weight: 500; overflow-wrap: normal; }
+.word { display: inline-block; white-space: pre-wrap; }
+.pitch button { font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; padding: 0 .12rem; border: 0; border-radius: 8px; background: linear-gradient(90deg, var(--accent), var(--accent2)) 0 100% / 100% 3px no-repeat; }
+.pitch button[aria-pressed="true"] { color: #fff; background: linear-gradient(90deg, #6d28d9, #be185d, #6d28d9) 0 0 / 200% 100%; box-shadow: 0 6px 24px -6px var(--accent2); }
+.used { margin-top: .9rem; min-height: 6.5rem; }
+.used strong { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.used ul { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin-top: .4rem; }
+.used li { font-size: .82rem; padding: .25rem .7rem; border-radius: 99px; border: 1px solid var(--line); background: var(--card); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .word { animation: rise .6s both; }
+  .pitch button { transition: scale .2s; }
+  .pitch button:hover { scale: 1.12; }
+  .pitch button[aria-pressed="true"] { animation: shimmer 2s linear infinite; }
+  .used li { animation: pop-up .4s both; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 .8em; filter: blur(6px); } }
+@keyframes pop-up { from { opacity: 0; scale: .6; translate: 0 10px; } }
 @keyframes up { from { opacity: 0; translate: 0 18px; } }
 @keyframes shimmer { to { background-position: 200% 0; } }
 @keyframes bob { to { translate: 0 -12px; } }
