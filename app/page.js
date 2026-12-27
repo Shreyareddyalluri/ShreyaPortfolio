@@ -13,8 +13,7 @@ const [roleStart, roleEnd] = profile.title.split(/(?=AI-powered)/)
 const chips = ['⚛️ React', 'λ Lambda', '🐍 Python', '🔷 TypeScript']
 const facts = [
   ['Now', `${experience[0].role}, ${experience[0].company}`],
-  ['Core stack', 'React · TypeScript · Node.js · AWS'],
-  ['Based in', profile.location],
+  ['Core stack', 'React · TypeScript · Node.js · AWS · Java · Python · AI/ML'],
 ]
 const commands = [
   ['whoami', `${profile.title}. ${education[0].level} ${education[0].area}, ${education[0].school}.`],
