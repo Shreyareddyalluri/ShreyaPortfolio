@@ -10,9 +10,9 @@ export const profile = {
   location: 'Atlanta, GA',
   relocation: 'Open to relocating anywhere in the US or Canada',
   // Intro line on the page. {Words} in braces become buttons; {Shown|Skill} links a different skill.
-  pitch: 'I turn “wouldn’t it be cool if…” into real apps: {React} up front, {TypeScript} to catch my typos, {Node.js} running errands, {AWS} doing the heavy lifting, and {AI|LLMs} that has to earn its rent.',
+  pitch: "I like building things people actually use. Most days that means {React} and {TypeScript} up front, with {Node.js} and {AWS} behind them. Lately I've been using {AI|LLMs} to take care of the boring bits.",
   summary:
-    'I build web products end to end with React, TypeScript, Node.js and AWS serverless, and I add LLM features where they earn their place. Currently a Software Engineer at Georgia State University, with an M.S. in Computer Science.',
+    'I build web products end to end with React, TypeScript, Node.js and AWS serverless, and lately I have been using LLMs to take care of repetitive work. Currently a Software Engineer at Georgia State University, with an M.S. in Computer Science.',
   email: 'shreyareddyalluri03@gmail.com',
   links: {
     github: 'https://github.com/Shreyareddyalluri',
