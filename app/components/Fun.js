@@ -19,7 +19,7 @@ export function confetti(el) {
   }
 }
 
-// Scroll reveal, cursor glow and card tilt, added only after the page has loaded.
+// Scroll reveal and reading progress, added only after the page has loaded.
 export function Effects() {
   useEffect(() => {
     if (isStill()) return
@@ -29,29 +29,6 @@ export function Effects() {
     document.querySelectorAll('.section').forEach((s) => {
       if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('reveal'); seen.observe(s) }
     })
-
-    const hero = document.querySelector('.hero')
-    const glow = (e) => {
-      const r = hero.getBoundingClientRect()
-      hero.style.setProperty('--x', `${e.clientX - r.left}px`)
-      hero.style.setProperty('--y', `${e.clientY - r.top}px`)
-    }
-    hero?.addEventListener('pointermove', glow)
-
-    // Project cards tilt towards the cursor, with a spotlight under it.
-    const cards = [...document.querySelectorAll('.card.project')]
-    const tilt = (e) => {
-      if (isStill() || e.pointerType !== 'mouse') return
-      const card = e.currentTarget
-      const r = card.getBoundingClientRect()
-      const x = (e.clientX - r.left) / r.width
-      const y = (e.clientY - r.top) / r.height
-      card.style.setProperty('--mx', `${x * 100}%`)
-      card.style.setProperty('--my', `${y * 100}%`)
-      card.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 6}deg)`
-    }
-    const flat = (e) => { e.currentTarget.style.transform = '' }
-    cards.forEach((c) => { c.addEventListener('pointermove', tilt); c.addEventListener('pointerleave', flat) })
 
     // Reading progress bar, and the nav link for the section on screen.
     const root = document.documentElement
@@ -70,8 +47,6 @@ export function Effects() {
       seen.disconnect()
       current.disconnect()
       removeEventListener('scroll', progress)
-      hero?.removeEventListener('pointermove', glow)
-      cards.forEach((c) => { c.removeEventListener('pointermove', tilt); c.removeEventListener('pointerleave', flat) })
     }
   }, [])
   return null

@@ -24,17 +24,17 @@ export const profile = {
 
 // The three facts under the headline.
 export const highlights = [
-  { icon: '💼', big: '4+ years', small: 'full-stack experience' },
-  { icon: '🎓', big: 'M.S. CS', small: 'Georgia State, GPA 3.99' },
-  { icon: '🏆', big: 'Best Paper', small: 'Springer award, 2023' },
+  { big: '4+ years', small: 'full-stack experience' },
+  { big: 'M.S. CS', small: 'Georgia State, GPA 3.99' },
+  { big: 'Best Paper', small: 'Springer award, 2023' },
 ]
 
 // Animated cards below them: what goes in, what comes out. Keep each one defensible.
 export const tricks = [
-  { from: '✋', to: '💬', title: 'Read sign language', how: 'YOLOv5 computer vision', badge: '🏆 Springer Best Paper, 2023' },
-  { from: '📧', to: '✅', title: 'Track job applications', how: 'An LLM sorts Gmail into statuses' },
-  { from: '💻', to: '🛡️', title: 'Review code for security', how: 'RAG inside a CI/CD pipeline' },
-  { from: '🩻', to: '🔍', title: 'Spot kidney stones', how: 'Edge detection and a neural network' },
+  { from: 'hand signs', to: 'words', title: 'Read sign language', how: 'YOLOv5 computer vision', badge: 'Springer Best Paper, 2023' },
+  { from: 'inbox', to: 'status', title: 'Track job applications', how: 'An LLM sorts Gmail into statuses' },
+  { from: 'code', to: 'warnings', title: 'Review code for security', how: 'RAG inside a CI/CD pipeline' },
+  { from: 'scans', to: 'stones', title: 'Spot kidney stones', how: 'Edge detection and a neural network' },
 ]
 
 export const experience = [

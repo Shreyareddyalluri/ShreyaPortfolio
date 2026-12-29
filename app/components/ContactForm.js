@@ -43,7 +43,6 @@ export default function ContactForm() {
   return (
     <form className={sent ? 'card contact is-sent' : 'card contact'} onSubmit={submit}>
       <div className="fields" inert={sent}>
-        <span className="plane" aria-hidden="true">✈️</span>
         <label htmlFor="name">Name</label>
         <input id="name" name="name" autoComplete="name" required maxLength={100} />
         <label htmlFor="email">Email</label>
@@ -58,7 +57,7 @@ export default function ContactForm() {
       </div>
       {sent && (
         <div className="success" ref={done} tabIndex={-1} role="group" aria-labelledby="sent-title">
-          <span className="fly" aria-hidden="true">✉️</span>
+          <svg className="fly" viewBox="0 0 48 34" aria-hidden="true"><path d="M2 3h44v28H2zM3 4l21 17L45 4" /></svg>
           <svg className="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1" /><path d="M15 27l8 8 15-17" pathLength="1" /></svg>
           <h3 id="sent-title">Message sent!</h3>
           <p>Thanks for saying hello. It&apos;s on its way to my inbox.</p>
