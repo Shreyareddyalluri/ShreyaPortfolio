@@ -42,10 +42,10 @@ export default function Pitch({ text }) {
         })}
       </p>
       <div className="used" aria-live={touched ? 'polite' : 'off'}>
-        <strong>where I&apos;ve used {current.label}</strong> <span aria-hidden="true">(tap a highlighted word)</span>
+        <strong>{current.label} in action</strong>
         <ul key={active}>
-          {places.slice(0, 3).map((e, i) => <li key={e.where}>{e.where}</li>)}
-          {places.length > 3 && <li>+{places.length - 3} more</li>}
+          {places.slice(0, 3).map((e, i) => <li key={e.where} style={{ animationDelay: `${i * 0.1}s` }}>{e.kind === 'work' ? '💼' : '🚀'} {e.where}</li>)}
+          {places.length > 3 && <li style={{ animationDelay: '.3s' }}>+{places.length - 3} more</li>}
         </ul>
       </div>
     </div>

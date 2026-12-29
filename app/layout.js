@@ -1,10 +1,6 @@
 import Script from 'next/script'
-import { Caveat, Fraunces } from 'next/font/google'
 import './globals.css'
 import { profile, siteUrl } from '../data/profile.js'
-
-const hand = Caveat({ subsets: ['latin'], variable: '--font-hand' })
-const serif = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-serif' })
 
 const title = `${profile.name} — ${profile.title}`
 
@@ -22,7 +18,7 @@ const gtmId = /^GTM-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GTM || '') ? proces
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${hand.variable} ${serif.variable}`}>
+    <html lang="en">
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}

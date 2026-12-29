@@ -11,7 +11,7 @@ const others = projects.filter((p) => !p.featured)
 // Split so the last name and the "with AI" phrase can carry the gradient.
 const [, firstNames, lastName] = profile.name.match(/^(.*) (\S+)$/)
 const [roleStart, roleEnd] = profile.title.split(/(?=AI-powered)/)
-const chips = ['React', 'Lambda', 'Python', 'TypeScript']
+const chips = ['⚛️ React', 'λ Lambda', '🐍 Python', '🔷 TypeScript']
 const facts = [
   ['Now', `${experience[0].role}, ${experience[0].company}`],
   ['Core stack', 'React · TypeScript · Node.js · AWS · Java · Python · AI/ML'],
@@ -54,6 +54,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <div className="progress" aria-hidden="true" />
+      <div className="blobs" aria-hidden="true"><i /><i /><i /></div>
       <header className="top">
         <div className="wrap">
           <a className="brand" href="#main">{profile.name}</a>
@@ -67,7 +68,7 @@ export default function Home() {
           <div>
             <p className="status">{profile.relocation}</p>
             <h1>{firstNames} <span className="grad">{lastName}</span></h1>
-            <p className="role">{roleStart}{roleEnd && <span className="grad">{roleEnd.replace('-', '\u2011')}</span>}</p>
+            <p className="role">{roleStart}{roleEnd && <span className="grad">{roleEnd}</span>}</p>
             <Pitch text={profile.pitch} />
             <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="row">
@@ -82,17 +83,14 @@ export default function Home() {
             </ul>
           </div>
           <div className="portrait">
-            <figure className="frame">
-              <Image className="photo" src="/profile.jpg" alt={`Portrait of ${profile.name}`} width={300} height={400} priority />
-              <figcaption>hi, that&apos;s me!</figcaption>
-            </figure>
+            <Image className="photo" src="/profile.jpg" alt={`Portrait of ${profile.name}`} width={300} height={400} priority />
             <Chips items={chips} />
           </div>
         </section>
 
         <ul className="stars">
           {highlights.map((h) => (
-            <li key={h.big}><strong>{h.big}</strong><span>{h.small}</span></li>
+            <li key={h.big}><i aria-hidden="true">{h.icon}</i><strong className="grad">{h.big}</strong><span>{h.small}</span></li>
           ))}
         </ul>
 
@@ -112,11 +110,11 @@ export default function Home() {
         </section>
 
         <section className="tricks">
-          <h2>Stuff I&apos;ve taught <span className="grad">computers</span> to do</h2>
+          <h2>Things I&apos;ve taught <span className="grad">computers</span> to do</h2>
           <ul>
             {tricks.map((t) => (
               <li key={t.title}>
-                <p className="machine" aria-hidden="true"><span>{t.from}</span><i>→</i><span>{t.to}</span></p>
+                <p className="machine" aria-hidden="true"><span>{t.from}</span><i /><span>{t.to}</span></p>
                 <h3>{t.title}</h3>
                 <p>{t.how}</p>
                 {t.badge && <p className="badge">{t.badge}</p>}
@@ -126,19 +124,19 @@ export default function Home() {
         </section>
 
         <section id="projects" className="section">
-          <h2>Things I&apos;ve <span className="grad">built</span></h2>
+          <h2>Featured <span className="grad">projects</span></h2>
           <div className="grid">{featured.map((p) => <Project key={p.name} p={p} />)}</div>
           <h3 className="more">More work</h3>
           <div className="grid">{others.map((p) => <Project key={p.name} p={p} />)}</div>
         </section>
 
         <section className="section">
-          <h2>Or just ask the <span className="grad">terminal</span></h2>
+          <h2>Ask my <span className="grad">terminal</span></h2>
           <Terminal commands={commands} />
         </section>
 
         <section id="fit" className="section">
-          <h2>Hiring? Paste the <span className="grad">job post</span></h2>
+          <h2>Do I fit your role?</h2>
           <p className="sub">Paste a job description. Every match points to where I used the skill, and gaps are shown too.</p>
           <FitCheck />
         </section>
@@ -156,7 +154,7 @@ export default function Home() {
         </section>
 
         <section id="contact" className="section">
-          <h2>Say <span className="grad">hello</span></h2>
+          <h2>Say <span className="grad">hello</span> <span className="wave" aria-hidden="true">👋</span></h2>
           <p className="sub">Email <a href={`mailto:${profile.email}`}>{profile.email}</a> or send a message here.</p>
           <ContactForm />
         </section>
